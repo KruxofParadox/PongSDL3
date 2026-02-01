@@ -2,6 +2,7 @@
 #include "SDL3/SDL.h"
 #include <cstdlib>
 #include <ctime>
+#include <cmath>
 
 Ball::Ball(float p1, float p2, float v1, float v2) {
 	pos.x = p1;
@@ -92,8 +93,8 @@ void Game::ProcessInput() {
 		if (state[SDL_SCANCODE_ESCAPE])
 			isRunning = false;
 		if (state[SDL_SCANCODE_SPACE] && balls[0].vel.x == 0) {
-			balls[0].vel.x = -GenerateRandomBallSpeed();
-			balls[0].vel.y = GenerateRandomBallSpeed();
+			balls[0].vel.x = RandomizeStartingDirection() * GenerateRandomBallSpeed();
+			balls[0].vel.y = RandomizeStartingDirection() * GenerateRandomBallSpeed();
 		}
 	}
 
@@ -236,4 +237,8 @@ void Game::UpdateGame() {
 float Game::GenerateRandomBallSpeed() {
 	int randomSpeed = rand() % 300 + 100;
 	return static_cast<float>(randomSpeed);
+}
+
+float Game::RandomizeStartingDirection() {
+	return pow(-1.0f, static_cast<float>(rand()));
 }

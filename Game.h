@@ -26,6 +26,7 @@ private:
 	void UpdateGame();
 	void GenerateOutput();
 	float GenerateRandomBallSpeed();
+	float RandomizeStartingDirection();
 
 	SDL_Window* window;
 	SDL_Renderer* renderer;
