@@ -3,5 +3,6 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
+  <Project Path="../Chapter2Project/Chapter2Project.vcxproj" Id="233eb977-392a-45ca-9325-078b3b8b4320" />
   <Project Path="SDLGame.vcxproj" Id="e891539b-2252-454a-b9a2-dd4c1e955410" />
 </Solution>

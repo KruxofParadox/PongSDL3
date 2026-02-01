@@ -24,6 +24,7 @@
     <ProjectGuid>{e891539b-2252-454a-b9a2-dd4c1e955410}</ProjectGuid>
     <RootNamespace>SDLGame</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <ProjectName>Pong</ProjectName>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
