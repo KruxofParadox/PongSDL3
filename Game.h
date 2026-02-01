@@ -25,6 +25,7 @@ private:
 	void ProcessInput();
 	void UpdateGame();
 	void GenerateOutput();
+	float GenerateRandomBallSpeed();
 
 	SDL_Window* window;
 	SDL_Renderer* renderer;
@@ -41,8 +42,6 @@ private:
 	int paddleLength = 120;
 
 	std::vector<Ball> balls;
-	float ballSpeed = 300.0f;
-	
 	
 	Uint32 ticksCount;
 };

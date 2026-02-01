@@ -1,5 +1,7 @@
 #include "Game.h"
 #include "SDL3/SDL.h"
+#include <cstdlib>
+#include <ctime>
 
 Ball::Ball(float p1, float p2, float v1, float v2) {
 	pos.x = p1;
@@ -53,7 +55,7 @@ bool Game::Initialize() {
 		0
 	);
 
-
+	std::srand(std::time(0));
 	paddle1Pos.x = thickness;
 	paddle1Pos.y = height / 2 - paddleLength/2;
 	paddle2Pos.x = width - 2*thickness;
@@ -90,8 +92,8 @@ void Game::ProcessInput() {
 		if (state[SDL_SCANCODE_ESCAPE])
 			isRunning = false;
 		if (state[SDL_SCANCODE_SPACE] && balls[0].vel.x == 0) {
-			balls[0].vel.x = -ballSpeed;
-			balls[0].vel.y = ballSpeed;
+			balls[0].vel.x = -GenerateRandomBallSpeed();
+			balls[0].vel.y = GenerateRandomBallSpeed();
 		}
 	}
 
@@ -206,8 +208,8 @@ void Game::UpdateGame() {
 			balls.emplace_back(
 				width / 2,
 				height / 2,
-				ballSpeed,
-				ballSpeed
+				GenerateRandomBallSpeed(),
+				GenerateRandomBallSpeed()
 			);
 		}
 
@@ -220,8 +222,8 @@ void Game::UpdateGame() {
 			balls.emplace_back(
 				width / 2,
 				height / 2,
-				-ballSpeed,
-				ballSpeed
+				-GenerateRandomBallSpeed(),
+				GenerateRandomBallSpeed()
 			);
 		}
 
@@ -229,4 +231,9 @@ void Game::UpdateGame() {
 		if (balls[i].pos.x < 0 || balls[i].pos.x > width)
 			isRunning = false;
 	}
+}
+
+float Game::GenerateRandomBallSpeed() {
+	int randomSpeed = rand() % 300 + 100;
+	return static_cast<float>(randomSpeed);
 }
