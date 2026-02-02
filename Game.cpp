@@ -92,6 +92,7 @@ void Game::ProcessInput() {
 		}
 		if (state[SDL_SCANCODE_ESCAPE])
 			isRunning = false;
+		// Begins with first ball
 		if (state[SDL_SCANCODE_SPACE] && balls[0].vel.x == 0) {
 			balls[0].vel.x = RandomizeStartingDirection() * GenerateRandomBallSpeed();
 			balls[0].vel.y = RandomizeStartingDirection() * GenerateRandomBallSpeed();
@@ -203,13 +204,14 @@ void Game::UpdateGame() {
 			&& balls[i].pos.y > paddle1Pos.y
 			&& balls[i].pos.y < paddle1Pos.y + paddleLength
 			&& balls[i].vel.x < 0.0f) {
-			balls[i].vel.x *= -1;
-			balls.emplace_back(
+			balls[i].vel.x *= -1.25;
+			balls[i].vel.y *= 1.25;
+			/*balls.emplace_back(
 				width / 2,
 				height / 2,
 				GenerateRandomBallSpeed(),
 				GenerateRandomBallSpeed()
-			);
+			);*/
 		}
 
 		// Collision with paddle2
@@ -217,13 +219,14 @@ void Game::UpdateGame() {
 			&& balls[i].pos.y > paddle2Pos.y
 			&& balls[i].pos.y < paddle2Pos.y + paddleLength
 			&& balls[i].vel.x > 0.0f) {
-			balls[i].vel.x *= -1;
-			balls.emplace_back(
+			balls[i].vel.x *= -1.25;
+			balls[i].vel.y *= 1.25;
+			/*balls.emplace_back(
 				width / 2,
 				height / 2,
 				-GenerateRandomBallSpeed(),
 				GenerateRandomBallSpeed()
-			);
+			);*/
 		}
 
 		// End game
@@ -233,7 +236,7 @@ void Game::UpdateGame() {
 }
 
 float Game::GenerateRandomBallSpeed() {
-	int randomSpeed = rand() % 300 + 100;
+	int randomSpeed = rand() % 200 + 300;
 	return static_cast<float>(randomSpeed);
 }
 
