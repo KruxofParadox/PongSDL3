@@ -109,8 +109,6 @@ void Game::ProcessInput() {
 		paddle2Dir -= 1;
 	if (state[SDL_SCANCODE_K])
 		paddle2Dir += 1;
-
-
 }
 
 void Game::GenerateOutput() {
